@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101114">
+<title>Samsung TV Remote</title>
+<style>
+:root{color-scheme:dark;--bg:#101114;--panel:#1b1d22;--panel2:#252830;--muted:#9ca3af;--accent:#5b8cff;--white:#f7f8fb}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,#242a38 0,#101114 48%);color:var(--white);font:16px system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh;padding:env(safe-area-inset-top) 16px env(safe-area-inset-bottom)}
+main{max-width:430px;margin:auto;padding:20px 0 32px}.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px}.brand{font-weight:750;letter-spacing:.02em}.status{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:7px}.dot{width:8px;height:8px;border-radius:50%;background:#777}.dot.on{background:#43d18b;box-shadow:0 0 10px #43d18b}
+h1{font-size:27px;margin:4px 0}.sub{color:var(--muted);font-size:13px;margin-bottom:20px}
+.card{background:rgba(27,29,34,.94);border:1px solid #343842;border-radius:22px;padding:16px;margin:14px 0;box-shadow:0 12px 32px #0003}
+label{display:block;color:#c6cad3;font-size:12px;margin:0 0 7px}input{width:100%;background:#111318;color:white;border:1px solid #414652;border-radius:12px;padding:13px;font-size:16px;outline:none}input:focus{border-color:var(--accent)}
+.connectrow{display:grid;grid-template-columns:1fr auto;gap:9px}.btn{border:0;border-radius:14px;padding:13px 16px;background:var(--panel2);color:white;font-weight:650;font-size:14px;cursor:pointer;touch-action:manipulation}.btn.primary{background:var(--accent);color:white}.btn:active,.key:active{transform:scale(.96);filter:brightness(1.2)}.tiny{font-size:11px;color:var(--muted);line-height:1.45;margin:10px 2px 0}
+.row{display:flex;gap:10px}.row>*{flex:1}
+.powerrow{display:flex;justify-content:space-between;align-items:center}.power{width:48px;height:48px;border-radius:50%;background:#3b2025;color:#ff727e;font-size:21px}
+.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;max-width:280px;margin:16px auto 6px}.key{height:58px;border:1px solid #3b404b;border-radius:17px;background:linear-gradient(145deg,#30343e,#20232a);color:white;font-size:20px;font-weight:650;touch-action:manipulation}.key.ok{border-radius:50%;background:#303b55;border-color:#526a9d;font-size:15px}.key.blank{visibility:hidden}
+.sectiontitle{font-size:13px;font-weight:700;color:#cbd0da;margin:0 0 12px}.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.grid2 .btn,.grid3 .btn{min-height:48px}.vol{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px}.muted{color:var(--muted)}.notice{font-size:12px;line-height:1.5;color:#d4d8e1}.notice strong{color:white}.hidden{display:none}
+</style>
+</head>
+<body>
+<main>
+  <div class="top"><div class="brand">SAMSUNG <span style="color:#8caeff">REMOTE</span></div><div class="status"><i id="dot" class="dot"></i><span id="status">Not connected</span></div></div>
+  <h1>TV Remote</h1><div class="sub">Series 4 · 32-inch · Local network control</div>
+
+  <section class="card">
+    <div class="powerrow"><div><div class="sectiontitle" style="margin:0 0 4px">Connect to your TV</div><div class="tiny" style="margin:0">Your phone and TV must use the same Wi-Fi.</div></div><button class="btn power" onclick="sendKey('KEY_POWEROFF')" aria-label="Power">⏻</button></div>
+    <div style="margin-top:15px"><label for="ip">TV IP address</label><div class="connectrow"><input id="ip" placeholder="Example: 192.168.1.50" inputmode="decimal" autocomplete="off"><button id="connect" class="btn primary" onclick="connectTV()">Connect</button></div></div>
+    <p class="tiny">Find the IP on your TV under Settings → Network → Network Status / IP Settings. This page does not scan your network.</p>
+  </section>
+
+  <section class="card">
+    <div class="sectiontitle">Navigation</div>
+    <div class="pad">
+      <button class="key blank" tabindex="-1"></button><button class="key" onclick="sendKey('KEY_UP')">↑</button><button class="key blank" tabindex="-1"></button>
+      <button class="key" onclick="sendKey('KEY_LEFT')">←</button><button class="key ok" onclick="sendKey('KEY_ENTER')">OK</button><button class="key" onclick="sendKey('KEY_RIGHT')">→</button>
+      <button class="key blank" tabindex="-1"></button><button class="key" onclick="sendKey('KEY_DOWN')">↓</button><button class="key blank" tabindex="-1"></button>
+    </div>
+    <div class="grid3" style="margin-top:14px">
+      <button class="btn" onclick="sendKey('KEY_RETURN')">↶ Back</button>
+      <button class="btn" onclick="sendKey('KEY_HOME')">⌂ Home</button>
+      <button class="btn" onclick="sendKey('KEY_EXIT')">Exit</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="sectiontitle">Volume & channels</div>
+    <div class="vol">
+      <button class="btn" onclick="sendKey('KEY_VOLDOWN')">− Volume</button>
+      <button class="btn" onclick="sendKey('KEY_MUTE')">Mute</button>
+      <button class="btn" onclick="sendKey('KEY_VOLUP')">+ Volume</button>
+    </div>
+    <div class="row" style="margin-top:9px">
+      <button class="btn" onclick="sendKey('KEY_CHDOWN')">Channel −</button>
+      <button class="btn" onclick="sendKey('KEY_CHUP')">Channel +</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="sectiontitle">TV controls</div>
+    <div class="grid2">
+      <button class="btn" onclick="sendKey('KEY_SOURCE')">Source</button>
+      <button class="btn" onclick="sendKey('KEY_MENU')">Menu</button>
+      <button class="btn" onclick="sendKey('KEY_INFO')">Info</button>
+      <button class="btn" onclick="sendKey('KEY_GUIDE')">Guide</button>
+      <button class="btn" onclick="sendKey('KEY_PLAY')">▶ Play</button>
+      <button class="btn" onclick="sendKey('KEY_PAUSE')">Ⅱ Pause</button>
+    </div>
+    <p class="tiny">Available keys depend on your exact TV model and firmware.</p>
+  </section>
+
+  <section class="card">
+    <div class="sectiontitle">Connection help</div>
+    <p class="notice"><strong>Pairing:</strong> When supported, the TV may show a permission prompt the first time you connect. Approve it using the TV remote.</p>
+    <p class="notice"><strong>Important:</strong> iPhone location permission does not give a website access to your TV or reveal its IP. This remote does not request your location. Safari may also block direct local-network WebSocket connections; if that happens, a small local helper app/server is needed.</p>
+    <button class="btn" style="width:100%;margin-top:8px" onclick="disconnect()">Disconnect</button>
+    <div id="log" class="tiny" aria-live="polite">Enter the TV's IP address to try connecting.</div>
+  </section>
+</main>
+<script>
+let socket=null, connected=false;
+const $=id=>document.getElementById(id);
+function setStatus(s,on=false){$('status').textContent=s;$('dot').classList.toggle('on',on)}
+function log(s){$('log').textContent=s}
+function disconnect(){if(socket){try{socket.close()}catch(e){}socket=null}connected=false;setStatus('Not connected');log('Disconnected.')}
+function connectTV(){
+  const ip=$('ip').value.trim();
+  if(!/^(?:(?:25[0-5]|2[0-4]\d|1?\d?\d)\.){3}(?:25[0-5]|2[0-4]\d|1?\d?\d)$/.test(ip)){log('Enter a valid local IP address, such as 192.168.1.50.');return}
+  disconnect();setStatus('Connecting…');log('Trying the Samsung TV remote WebSocket. Check the TV for a permission prompt.');
+  const name=btoa(unescape(encodeURIComponent('Phone Remote')));
+  const url='ws://'+ip+':8001/api/v2/channels/samsung.remote.control?name='+encodeURIComponent(name);
+  try{
+    socket=new WebSocket(url);
+    socket.onopen=()=>{connected=true;setStatus('Connected',true);log('Connected. Try a button. If the TV asks for permission, allow the connection.')};
+    socket.onmessage=e=>{try{const data=JSON.parse(e.data);if(data.event==='ms.channel.unauthorized'){setStatus('Permission needed');log('The TV rejected the connection. Approve the pairing prompt on the TV, then reconnect.')} }catch(_){}};
+    socket.onerror=()=>{setStatus('Connection blocked');log('Could not connect. Your TV may use a different remote protocol, or Safari may block local-network WebSockets. A local helper/server may be required.')};
+    socket.onclose=()=>{if(connected){connected=false;setStatus('Disconnected')}};
+  }catch(e){setStatus('Connection failed');log('Browser could not open the connection: '+e.message)}
+}
+function sendKey(key){
+  if(!socket||socket.readyState!==WebSocket.OPEN){log('Not connected. Enter the TV IP and press Connect first.');return}
+  const payload={method:'ms.remote.control',params:{Cmd:'Click',DataOfCmd:key,Option:'false',TypeOfRemote:'SendRemoteKey'}};
+  try{socket.send(JSON.stringify(payload));log('Sent '+key)}catch(e){log('Could not send command.')}
+}
+</script>
+</body>
+</html>
